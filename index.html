@@ -2,77 +2,164 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ขออภัย ระบบอยู่ระหว่างปรับปรุง | Under Maintenance</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>6/1 Smart Hub</title>
     
+    <link rel="manifest" href="manifest.json">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="6/1 Smart Hub">
+    <link rel="apple-touch-icon" href="https://img1.pic.in.th/images/6-1hub.png">
+
     <style>
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #f8f9fa;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .maintenance-card {
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            padding: 40px;
-            max-width: 600px;
+        html, body {
+            margin: 0;
+            padding: 0;
             width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            
+            /* บล็อกคำสั่งนิ้วสัมผัสที่ทำให้เกิดการซูมในระดับ CSS */
+            touch-action: none; 
+            -webkit-user-select: none;
+            user-select: none;
+            
+            /* ป้องกันการเด้งหรือขยายหน้าจอเมื่อเลื่อนนิ้วเกินขอบ (Rubber-banding) */
+            position: fixed;
         }
-        .icon-box {
-            font-size: 4rem;
-            color: #ffc107;
-            animation: gear-spin 4s linear infinite;
-            display: inline-block;
-            margin-bottom: 20px;
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            touch-action: none; 
         }
-        @keyframes gear-spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+
+        /* 💡 ไม้ตาย: บล็อกไม่ให้เบราว์เซอร์ซูมหน้าจอเมื่อผู้ใช้กดจิ้มช่องพิมพ์ข้อความ (Input/Textarea) */
+        input, textarea, select {
+            font-size: 16px !important; /* iOS จะซูมอัตโนมัติถ้าขนาดฟอนต์เล็กกว่า 16px */
+        }
+
+        /* 🟢 สไตล์ปุ่มติดตั้ง "เพิ่มไปยังหน้าจอหลัก" (ลอยอยู่ด้านล่างสุดและอยู่เหนือ iframe) */
+        #installBtn {
+            display: none; /* เริ่มต้นจะซ่อนไว้ก่อน จะแสดงเมื่อเบราว์เซอร์พร้อมติดตั้ง */
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2563eb; /* สีน้ำเงินสวยงาม */
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px; /* ทรงมนสวยๆ */
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* ใส่เงาให้ดูมีมิติ */
+            z-index: 99999; /* มั่นใจว่าอยู่หน้าสุดเหนือ iframe แน่นอน */
+            transition: all 0.3s ease;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        #installBtn:active {
+            transform: translateX(-50%) scale(0.95); /* เอฟเฟกต์ตอนกดปุ่มจะยุบลงนิดนึง */
+            background-color: #1d4ed8;
         }
     </style>
 </head>
 <body>
 
-<div class="container d-flex justify-content-center px-3">
-    <div class="maintenance-card text-center">
-        <div class="icon-box">
-            <i class="fa-solid fa-gear"></i>
-        </div>
-        
-        <h1 class="fw-bold text-dark mb-3 fs-2">6/1 SMART HUB</h1>
-        <p class="text-muted fs-5 mb-4">
-            ขออภัย! ระบบอยู่ระหว่างปรับปรุง
-        </p>
-        
-        <hr class="my-4 text-muted opacity-25">
-        
-        <div class="row text-start justify-content-center">
-            <div class="col-md-10 bg-light p-3 rounded-3 mb-4">
-                <p class="mb-2 text-secondary">
-                    <i class="fa-solid fa-clock me-2 text-warning"></i> 
-                    <strong>คาดว่าจะเปิดให้บริการอีกครั้ง:</strong> เร็วๆ นี้
-                </p>
-                <p class="mb-0 text-secondary">
-                    <i class="fa-solid fa-envelope me-2 text-primary"></i> 
-                    <strong>ติดต่อสอบถาม:</strong> IG sevenppn
-                </p>
-            </div>
-        </div>
+    <iframe src="https://script.google.com/macros/s/AKfycbwK7BBpWA1wUyzLD6p0LWRyMy-7RFWvYnaMcs9KRr-Q_nyFdIUDmaCcEYHWlDQkVnua/exec" allowfullscreen></iframe>
 
-        
-        <small class="text-muted d-block">&copy; 2026 6/1 Smart Hub All Rights Reserved.</small>
-    </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1. ลงทะเบียน Service Worker (PWA)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Service Worker ลงทะเบียนสำเร็จ!', reg))
+            .catch(err => console.log('Service Worker ผิดพลาด:', err));
+        }
+
+        /* ========================================================
+           ✨ ระบบดักจับคำสั่งติดตั้ง (Add to Home Screen)
+           ======================================================== */
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // บล็อกแถบแจ้งเตือนสุ่มๆ ของเบราว์เซอร์ไม่ให้ขึ้นกวนใจ
+            e.preventDefault();
+            // เก็บ Event ไว้เรียกใช้ตอนกดปุ่ม
+            deferredPrompt = e;
+            // เปิดให้ปุ่มติดตั้งแสดงผลขึ้นมาบนหน้าจอ
+            installBtn.style.display = 'block';
+        });
+
+        installBtn.addEventListener('click', () => {
+            if (!deferredPrompt) return;
+            
+            // ซ่อนปุ่มทันทีเพื่อป้องกันการกดซ้ำซ้อน
+            installBtn.style.display = 'none';
+            // เรียกป๊อปอัปติดตั้งของระบบขึ้นมา
+            deferredPrompt.prompt();
+            
+            // ตรวจสอบผลลัพธ์
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('ผู้ใช้ยอมรับการติดตั้ง 6/1 Smart Hub');
+                } else {
+                    console.log('ผู้ใช้ยกเลิกการติดตั้ง');
+                    // ถ้าผู้ใช้ยกเลิก ให้โชว์ปุ่มใหม่อีกครั้งเผื่อเขาอยากกดวันหลัง
+                    installBtn.style.display = 'block';
+                }
+                deferredPrompt = null;
+            });
+        });
+
+        // ซ่อนปุ่มอัตโนมัติหากติดตั้งลงเครื่องเสร็จเรียบร้อยแล้ว
+        window.addEventListener('appinstalled', () => {
+            installBtn.style.display = 'none';
+            deferredPrompt = null;
+            console.log('ติดตั้งแอปสำเร็จเรียบร้อย!');
+        });
+
+
+        /* ========================================================
+            🔥 สคริปต์บล็อกการซูมทุกกรณี (Anti-Zoom Ultimate Script)
+           ======================================================== */
+
+        // บล็อกการ Pinch to Zoom (กางนิ้วซูม) และ Double Tap (เคาะรัวเพื่อซูม)
+        document.addEventListener('touchstart', function (event) {
+            if (event.touches.length > 1) {
+                event.preventDefault(); // ห้ามใช้มากกว่า 1 นิ้ว
+            }
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            let now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault(); // ห้ามดับเบิ้ลแท็บ
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // บล็อกการซูมด้วยปุ่มลัดบนคีย์บอร์ด (Ctrl + บวก/ลบ) และการใช้ Wheel เมาส์ (สำหรับเปิดบน PC)
+        document.addEventListener('keydown', function (event) {
+            if (event.ctrlKey && (event.key === '+' || event.key === '-' || event.key === '=' || event.key === '0')) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener('wheel', function (event) {
+            if (event.ctrlKey) {
+                event.preventDefault(); // ห้ามกด Ctrl แล้วหมุนลูกกลิ้งเมาส์เพื่อซูม
+            }
+        }, { passive: false });
+    </script>
 </body>
 </html>
